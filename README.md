@@ -12,14 +12,15 @@
 </p>
 
 <p><a href="#install">Install</a> · <a href="#usage">Codex usage</a> · <a href="#claude-desktop">Claude Desktop</a> · <a href="#mcp">MCP</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#faq">FAQ</a></p>
+</div>
 
-<a href="./assets/neon-claude-life-sciences.mp4">
-  <img src="./assets/neon-claude-life-sciences.gif" width="100%" alt="Gemini Neon operating a MacBook running Claude Opus 5.5 Life Sciences chats for the Enveda CASMI 2026 Kaggle competition">
-</a>
-<p><em>This is Gemini Neon operating my MacBook running Claude Opus 5.5 Life Sciences chats for <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview">this Kaggle competition</a> — predicting 2D chemical structures (SMILES) of known and novel natural-product molecules from tandem LC-MS/MS spectra, aggregating evidence across collision energies and adducts into up to 25 ranked candidates per molecule to help discover new medicines and disease biomarkers. (<a href="./assets/neon-claude-life-sciences.mp4">Full-res MP4</a>)</em></p>
+https://github.com/user-attachments/assets/23bd26cc-e5f0-4ebe-9e1b-0f1bdb93d6ad
+
+*This is Gemini Neon operating my MacBook running Claude Opus 5.5 Life Sciences chats for [this Kaggle competition](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview) — predicting 2D chemical structures (SMILES) of known and novel natural-product molecules from tandem LC-MS/MS spectra, aggregating evidence across collision energies and adducts into up to 25 ranked candidates per molecule to help discover new medicines and disease biomarkers.*
+
+*Currently ranked **[#45 out of 7,231 teams](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard#:~:text=45,21h)** (16,373 entrants · 8,414 participants · 232,794 submissions) with partner and helper [@jakeweatherhead](https://github.com/jakeweatherhead).*
 
 <img src="./assets/hero-bridge.svg" width="100%" alt="Antigravity sends a prompt through codex queue. Codex Desktop returns the reply through a kqueue wakeup.">
-</div>
 
 <img src="./assets/how-it-works.svg" width="100%" alt="Your agent silently queues a prompt with codex queue. Codex Desktop chats edit a shared repo or isolated worktrees in parallel. A kqueue event wakes the idle agent with the reply and git diff.">
 

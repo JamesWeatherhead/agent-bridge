@@ -14,7 +14,11 @@
 <p><a href="#install">Install</a> · <a href="#usage">Codex usage</a> · <a href="#claude-desktop">Claude Desktop</a> · <a href="#mcp">MCP</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#faq">FAQ</a></p>
 </div>
 
-https://github.com/user-attachments/assets/23bd26cc-e5f0-4ebe-9e1b-0f1bdb93d6ad
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/23bd26cc-e5f0-4ebe-9e1b-0f1bdb93d6ad">
+    <img src="./assets/neon-claude-life-sciences.webp" width="100%" alt="Gemini Neon operating macOS and running Claude Opus 5.5 Life Sciences chats for the Enveda CASMI 2026 Kaggle competition">
+  </a>
+</p>
 
 <div align="center">
 <p><em>This is Gemini Neon operating my MacBook running Claude Opus 5.5 Life Sciences chats for <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview">this Kaggle competition</a> — automatically predicting 2D chemical structures (SMILES) of known and novel natural-product molecules from tandem LC-MS/MS spectra, aggregating evidence across collision energies and adducts into up to 25 ranked candidates per molecule to help discover new medicines and disease biomarkers.</em></p>

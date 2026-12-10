@@ -25,7 +25,7 @@
 
 <p><em>It has been running autonomously by itself for a week now, hill-climbing from <strong>0.362</strong> → 0.377 → 0.493 → 0.502 → 0.508 → 0.531 → 0.534 → 0.538 → <strong>0.543</strong> (with 5 more runs currently in progress).</em></p>
 
-<p><em>Currently ranked <strong><a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard#:~:text=Jake%20%26%20James%20Weatherhead">#46 out of 7,232 teams</a></strong> (16,373 entrants · 8,414 participants · 232,794 submissions) alongside my brother and partner in the competition <a href="https://github.com/jakeweatherhead">@jakeweatherhead</a>.</em></p>
+<p><em>Currently ranked <strong><a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard#:~:text=Jake%20%26%20James%20Weatherhead">#47 out of 7,235 teams</a></strong> (16,373 entrants · 8,414 participants · 232,794 submissions) alongside my brother and partner in the competition <a href="https://github.com/jakeweatherhead">@jakeweatherhead</a>.</em></p>
 </div>
 
 <img src="./assets/hero-bridge.svg" width="100%" alt="Antigravity sends a prompt through codex queue. Codex Desktop returns the reply through a kqueue wakeup.">

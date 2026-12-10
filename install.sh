@@ -23,7 +23,7 @@ tmp=$(mktemp -d "$dest/.astra-install.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 
 arch=$(uname -m)
-repo="${NEON_ASTRA_REPO:-JamesWeatherhead/neon-astra}"
+repo="${AGENT_BRIDGE_REPO:-${NEON_ASTRA_REPO:-JamesWeatherhead/agent-bridge}}"
 # A piped shell has no checkout. Fetch only the Swift source needed for a
 # missing release asset; never interpret the caller's current directory as one.
 case "${0##*/}" in

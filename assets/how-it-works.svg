@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="228" viewBox="0 0 1200 228" role="img" aria-labelledby="title desc">
-  <title id="title">How neon-astra works</title>
+  <title id="title">How agent-bridge works</title>
   <desc id="desc">Queue silently, work in parallel, then wake on kqueue with the reply and git diff.</desc>
   <defs>
     <style>

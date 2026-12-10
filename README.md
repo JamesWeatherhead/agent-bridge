@@ -1,13 +1,13 @@
 <div align="center">
-<h1>neon-astra</h1>
-<p>neon-astra connects Antigravity (Gemini 4 Neon) to Codex Desktop (GPT-6.2 Astra) through <code>astra-bridge</code> and to Claude Desktop (Opus 5 High / Science Beta) through <code>claude-bridge</code>.</p>
-<p>Tested with Antigravity on macOS. Other macOS agents can use either bridge through shell commands or a stdio MCP connection.</p>
+<h1>agent-bridge</h1>
+<p>Let any AI agent silently orchestrate your signed-in <strong>Claude Desktop</strong> (via <code>claude-bridge</code>) and <strong>Codex Desktop</strong> (via <code>astra-bridge</code>) chats on macOS with sub-millisecond <code>kqueue</code> wakeups.</p>
+<p>Tested with Antigravity (Gemini 4 Neon) on macOS. Any macOS agent can drive either bridge through shell commands or a stdio MCP connection.</p>
 
 <p align="center">
   <img alt="macOS arm64 + x86_64" src="https://img.shields.io/badge/macOS-arm64%20%2B%20x86__64-31383c?style=flat-square&amp;labelColor=202426">
   <img alt="Native Swift" src="https://img.shields.io/badge/Swift-native-293c37?style=flat-square&amp;labelColor=202426">
-  <a href="https://github.com/JamesWeatherhead/neon-astra/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-293b50?style=flat-square&amp;labelColor=202426"></a>
-  <a href="https://github.com/JamesWeatherhead/neon-astra/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JamesWeatherhead/neon-astra/ci.yml?branch=main&amp;style=flat-square&amp;label=CI"></a>
+  <a href="https://github.com/JamesWeatherhead/agent-bridge/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-293b50?style=flat-square&amp;labelColor=202426"></a>
+  <a href="https://github.com/JamesWeatherhead/agent-bridge/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JamesWeatherhead/neon-astra/ci.yml?branch=main&amp;style=flat-square&amp;label=CI"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-31383c?style=flat-square&amp;labelColor=202426"></a>
 </p>
 
@@ -37,13 +37,13 @@
 Open a signed-in Codex Desktop chat and confirm that your CLI supports `codex queue --help`. Run the installer:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/JamesWeatherhead/neon-astra/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/install.sh | sh
 ```
 
 Or build from source with the Xcode Command Line Tools:
 
 ```sh
-git clone https://github.com/JamesWeatherhead/neon-astra && cd neon-astra && ./install.sh --from-source
+git clone https://github.com/JamesWeatherhead/agent-bridge && cd agent-bridge && ./install.sh --from-source
 ```
 
 The installer places `astra-bridge` and `claude-bridge` in `~/.local/bin`. It uses a prebuilt binary when the release includes one for your Mac and compiles any missing bridge with the Xcode Command Line Tools. Add `~/.local/bin` to your shell’s `PATH` if needed.

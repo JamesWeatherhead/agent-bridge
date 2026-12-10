@@ -27,7 +27,7 @@ stub.write_text("#!/bin/sh\nexit 0\n")
 stub.chmod(0o755)
 os.environ["PATH"] = work_dir + os.pathsep + os.environ["PATH"]
 
-print(f"=== neon-astra 5-Dimension Empirical Benchmark ({bin_path}) ===\n")
+print(f"=== agent-bridge 5-Dimension Empirical Benchmark ({bin_path}) ===\n")
 
 # ---------------------------------------------------------------------------
 # Dimension 0: kqueue Wakeup Latency vs 1s Polling

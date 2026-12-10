@@ -15,7 +15,7 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/user-attachments/assets/23bd26cc-e5f0-4ebe-9e1b-0f1bdb93d6ad">
+  <a href="https://github.com/JamesWeatherhead/agent-bridge/releases/download/v1.0.0/agent-bridge-demo.mp4">
     <img src="./assets/neon-claude-life-sciences.webp" width="100%" alt="Gemini Neon operating macOS and running Claude Opus 5.5 Life Sciences chats for the Enveda CASMI 2026 Kaggle competition">
   </a>
 </p>

@@ -13,6 +13,11 @@
 
 <p><a href="#install">Install</a> · <a href="#usage">Codex usage</a> · <a href="#claude-desktop">Claude Desktop</a> · <a href="#mcp">MCP</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#faq">FAQ</a></p>
 
+<a href="./assets/neon-claude-life-sciences.mp4">
+  <img src="./assets/neon-claude-life-sciences.gif" width="100%" alt="Gemini Neon operating a MacBook running Claude Opus 5.5 Life Sciences chats for the Enveda CASMI 2026 Kaggle competition">
+</a>
+<p><em>This is Gemini Neon operating my MacBook running Claude Opus 5.5 Life Sciences chats for <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview">this Kaggle competition</a> — predicting 2D chemical structures (SMILES) of known and novel natural-product molecules from tandem LC-MS/MS spectra, aggregating evidence across collision energies and adducts into up to 25 ranked candidates per molecule to help discover new medicines and disease biomarkers. (<a href="./assets/neon-claude-life-sciences.mp4">Full-res MP4</a>)</em></p>
+
 <img src="./assets/hero-bridge.svg" width="100%" alt="Antigravity sends a prompt through codex queue. Codex Desktop returns the reply through a kqueue wakeup.">
 </div>
 

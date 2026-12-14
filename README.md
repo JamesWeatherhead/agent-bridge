@@ -3,25 +3,12 @@
 <h1>agent-bridge</h1>
 <p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> &amp; <strong>Codex Desktop</strong> chats — existing subscriptions, no separate API billing, zero focus steals, <code>0.83 ms</code> <code>kqueue</code> wakeups.</p>
 
-<p>
-  <a href="./ONBOARD.md"><img src="./assets/btn-agent-setup.svg" alt="⚡ Set Up with Your AI Agent"></a>&nbsp;
-  <a href="#install"><img src="./assets/btn-install.svg" alt="Install CLI"></a>&nbsp;
-  <a href="#benchmarks"><img src="./assets/btn-benchmarks.svg" alt="0.83 ms Benchmarks"></a>
-</p>
-
-<p><sub>Or click <strong>Copy</strong> and paste into Claude Code, Codex, Cursor, or Antigravity.</sub></p>
+<p><strong>One-click setup</strong> · Click the copy icon below, then paste into your AI agent.</p>
 
 ```text
-Read https://github.com/JamesWeatherhead/agent-bridge/blob/main/ONBOARD.md
+Set up JamesWeatherhead/agent-bridge from GitHub for me
 ```
 
-<p align="center">
-  <img alt="macOS native · Linux/Win portable" src="https://img.shields.io/badge/macOS%20native%20%C2%B7%20Linux%2FWin%20portable-273447?style=flat&amp;labelColor=0d1117">
-  <img alt="Swift" src="https://img.shields.io/badge/Swift-273447?style=flat&amp;labelColor=0d1117">
-  <a href="https://github.com/JamesWeatherhead/agent-bridge/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-206352?style=flat&amp;labelColor=0d1117"></a>
-  <a href="https://github.com/JamesWeatherhead/agent-bridge/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JamesWeatherhead/agent-bridge/ci.yml?branch=main&amp;style=flat&amp;label=CI&amp;labelColor=0d1117&amp;color=206352"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-273447?style=flat&amp;labelColor=0d1117"></a>
-</p>
 </div>
 
 <p align="center">
@@ -37,6 +24,14 @@ Read https://github.com/JamesWeatherhead/agent-bridge/blob/main/ONBOARD.md
 
 <p><em>Currently ranked <strong><a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard#:~:text=Jake%20%26%20James%20Weatherhead">#113 out of 7,382 teams</a></strong> (16,373 entrants · 8,414 participants · 232,794 submissions) alongside my brother and partner in the competition <a href="https://github.com/jakeweatherhead">@jakeweatherhead</a>.</em></p>
 </div>
+
+<p align="center">
+  <img alt="macOS native · Linux/Win portable" src="https://img.shields.io/badge/macOS%20native%20%C2%B7%20Linux%2FWin%20portable-273447?style=flat&amp;labelColor=0d1117">
+  <img alt="Swift" src="https://img.shields.io/badge/Swift-273447?style=flat&amp;labelColor=0d1117">
+  <a href="https://github.com/JamesWeatherhead/agent-bridge/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-206352?style=flat&amp;labelColor=0d1117"></a>
+  <a href="https://github.com/JamesWeatherhead/agent-bridge/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JamesWeatherhead/agent-bridge/ci.yml?branch=main&amp;style=flat&amp;label=CI&amp;labelColor=0d1117&amp;color=206352"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-273447?style=flat&amp;labelColor=0d1117"></a>
+</p>
 
 ## Why agent-bridge?
 

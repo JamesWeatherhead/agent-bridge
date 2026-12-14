@@ -16,12 +16,12 @@
 
 <p align="center">
   <a href="https://github.com/JamesWeatherhead/agent-bridge/raw/main/assets/agent-bridge-hero.mp4">
-    <img src="./assets/agent-bridge-hero.webp" width="100%" alt="Unified 30-second demo of Antigravity (Gemini 4 Neon · Turbo) running an 18-agent swarm with 1,680 messages, Paperclip and Kaggle tools, and driving Codex Desktop (GPT-6.3 Astra · High) and Claude Desktop (Opus 5.5 · Science Beta) through agent-bridge">
+    <img src="./assets/agent-bridge-hero.webp" width="100%" alt="30-second demo of Gemini 4 Neon silently driving Codex Desktop (GPT-6.3 Astra · High) and Claude Desktop (Opus 5.5 · Science Beta) across multiple parallel chats via agent-bridge, while running its own 18-agent swarm (1,680 messages) with Paperclip and Kaggle tools">
   </a>
 </p>
 
 <div align="center">
-<p><em>Gemini 4 Neon orchestrating an <strong>18-agent swarm</strong> (<strong>1,680 board messages</strong> over 201 continuous hours) with live Paperclip and Kaggle tool calls — while simultaneously driving <strong>Codex Desktop (GPT-6.3 Astra · High)</strong> and <strong>Claude Desktop (Opus 5.5 · Science Beta)</strong> silently in the background via <code>agent-bridge</code> for <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview">Enveda CASMI 2026</a>.</em></p>
+<p><em>Gemini 4 Neon silently operating <strong>Codex Desktop (GPT-6.3 Astra · High)</strong> and <strong>Claude Desktop (Opus 5.5 · Science Beta)</strong> via <code>agent-bridge</code> — coordinating multiple parallel chats across both desktop UIs while simultaneously running its own <strong>18-agent swarm</strong> (<strong>1,680 board messages</strong> over 201 continuous hours) with Paperclip, Kaggle, and local tools for <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview">Enveda CASMI 2026</a>.</em></p>
 
 <p><em>It has been running autonomously by itself for a week now, hill-climbing from <strong>0.362</strong> → 0.377 → 0.493 → 0.502 → 0.508 → 0.531 → 0.534 → 0.538 → <strong>0.543</strong> (with 1 more run currently in progress).</em></p>
 

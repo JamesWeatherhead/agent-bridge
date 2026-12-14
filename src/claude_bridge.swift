@@ -188,7 +188,8 @@ func setScience(_ desired: Bool?, tree: DesktopTree) throws -> Bool {
 
 func inject(_ text: String, tree: DesktopTree, app: NSRunningApplication, allowActivate: Bool) throws -> String {
     guard let box = tree.box else { throw fail("Claude prompt box unavailable") }
-    guard axString(box, kAXValueAttribute).isEmpty else { throw fail("Composer already contains a draft") }
+    let existingDraft = axString(box, kAXValueAttribute).trimmingCharacters(in: .whitespacesAndNewlines)
+    guard existingDraft.isEmpty || existingDraft == "Reply" else { throw fail("Composer already contains a draft") }
     let set = AXUIElementSetAttributeValue(box, kAXValueAttribute as CFString, text as CFString)
     if set == .success {
         let until = runningTime() + 0.060

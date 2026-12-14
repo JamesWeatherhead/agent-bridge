@@ -54,3 +54,13 @@ astra-bridge watch --jsonl --count 20 -t 90
 The stream can start empty. Each flushed line contains `event`, `alias`, `thread_id`, `reply_file`, `reply`, and `remaining` (the number of unclaimed jobs). Omit `--count` and `-t` to keep listening indefinitely. Concurrent watchers and `next` consumers share claims.
 
 Across 20 completions, median rename-to-line delivery was **1.242 ms**. A fresh `next` process with a ready reply took **11.955 ms** from launch to exit. A real one-second poller took **500.292 ms** from rename to observation.
+
+## Production Orchestration Lessons (201h / 1,680-Message Field Manual)
+
+See [`docs/MULTI_AGENT_FIELD_MANUAL.md`](../../docs/MULTI_AGENT_FIELD_MANUAL.md) for the full CASMI 2026 postmortem. Key rules for 100× multi-agent throughput:
+
+- **Strict `EXT_EN` Firewall:** If your internal swarm uses a compressed symbolic protocol (e.g., `⟦Σ::PROTO-V4⟧`), **never** send custom glyphs across `agent-bridge` to Codex or Claude Desktop. Always compile outbound prompts into clean, self-contained technical English.
+- **Zero Focus Stealing (`NO --allow-activate`):** If `claude-bridge status --json` reports `prompt_box_found=false` after sleep/restart, stage the prompt to disk and continue local/Codex work instead of stealing macOS focus.
+- **Verify Queue Drain After Restarts:** `astra-bridge send --no-wait` returning `ok=true` confirms queueing; if a restarted Codex Desktop is idle in the background (`~/.codex/sessions` shows no rollout activity), fail over to local compute immediately.
+- **Asymmetric Subprocessing:** Keep at most one heavy local GPU/MPS training job running at a time while 3–4 Codex chats, 2–3 Claude chats, fast CPU falsifiers (`2–4` threads), and cloud batch commits run concurrently via `--no-wait` + `watch --jsonl`.
+- **Anti-Self-Deception Gates:** Enforce matched wrong-input controls (`PURE = T - W`), verbatim neutral search queries (`⊘SMUG`), candidate-order alignment assertions (`ORD_ALIGN`), and `EMA_ONLY` checkpoint promotion across all bridged agents.

@@ -1,11 +1,12 @@
+<!-- AI AGENTS: Follow ONBOARD.md (https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/ONBOARD.md) to set up agent-bridge on macOS, Linux, or Windows. -->
 <div align="center">
 <h1>agent-bridge</h1>
 <p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> &amp; <strong>Codex Desktop</strong> chats — existing subscriptions, no separate API billing, zero screenshots, zero focus steals, <code>0.83 ms</code> <code>kqueue</code> wakeups.</p>
 
-<p><strong>1-click agent setup</strong> — click Copy, then paste the full prompt into your AI agent (<a href="./ONBOARD.md"><code>ONBOARD.md</code></a>):</p>
+<p><strong>Paste into your AI agent</strong> (<a href="./ONBOARD.md"><code>ONBOARD.md</code></a>):</p>
 
 ```text
-Set up https://github.com/JamesWeatherhead/agent-bridge/blob/main/ONBOARD.md
+Set up github.com/JamesWeatherhead/agent-bridge
 ```
 
 <p align="center">

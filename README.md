@@ -1,14 +1,14 @@
 <!-- AI AGENTS: Follow ONBOARD.md (https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/ONBOARD.md) to set up agent-bridge on macOS, Linux, or Windows. -->
 <div align="center">
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/wordmark-dark.svg"><img src="./assets/wordmark-light.svg" height="42" alt="agent-bridge"></picture></p>
-<p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> &amp; <strong>Codex Desktop</strong> chats.<br>Existing subscriptions, no separate API billing, zero focus steals, <strong>0.83 ms</strong> kqueue wakeups.</p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/wordmark-dark.svg"><img src="./assets/wordmark-light.svg" height="44" alt="agent-bridge"></picture></p>
+<p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> &amp; <strong>Codex Desktop</strong> chats.<br>Existing subscriptions · no separate API billing · zero focus steals · <strong>0.83 ms</strong> kqueue wakeups.</p>
 
 <p>
-  <a href="./ONBOARD.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-onboard-dark.svg"><img src="./assets/btn-onboard-light.svg" height="36" alt="Agent Onboarding →"></picture></a>&nbsp;
+  <a href="./ONBOARD.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-onboard-dark.svg"><img src="./assets/btn-onboard-light.svg" height="36" alt="Agent Onboarding →"></picture></a>&nbsp;&nbsp;
   <a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-install-dark.svg"><img src="./assets/btn-install-light.svg" height="36" alt="Install CLI"></picture></a>
 </p>
 
-<p><sub><strong>One-click setup</strong> — click Copy on the right, then paste into your AI agent</sub></p>
+<p><sub><strong>One-click setup</strong> — click the copy icon on the right, then paste into your AI agent</sub></p>
 
 ```text
 Set up JamesWeatherhead/agent-bridge from GitHub for me

@@ -36,7 +36,7 @@
 </p>
 
 <div align="center">
-<p><em>In this competition, we ended up using <strong>1,680 board messages</strong> between <strong>18 Gemini sub-agents</strong> (17 specialized workers + 1 coordinator) over 201 continuous hours — and this was just the internal Gemini sub-agents, running in parallel with our bridged <strong>Claude Opus 5.5 Life Sciences</strong> and <strong>GPT-6.3 Astra</strong> desktop chats through <code>agent-bridge</code>. Tap/click the preview above for the full 30-second 720p H.264 MP4 (compatible with GitHub Web &amp; GitHub Mobile).</em></p>
+<p><em>In this competition, we ended up using <strong>1,680 board messages</strong> between <strong>18 Gemini sub-agents</strong> (17 specialized workers + 1 coordinator) over 201 continuous hours — and this was just the internal Gemini sub-agents, running in parallel with our bridged <strong>Claude Opus 5.5 Life Sciences</strong> and <strong>GPT-6.3 Astra</strong> desktop chats through <code>agent-bridge</code>.</em></p>
 </div>
 
 <a name="field-manual"></a>

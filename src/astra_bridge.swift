@@ -63,6 +63,25 @@ func recentSessions(limit: Int) throws -> [SessionEntry] {
 
 func latestThreadID() -> String? { try? recentSessions(limit: 1).first?.id }
 
+func parseISOTimestamp(_ raw: String?) -> Double? {
+    guard let raw, !raw.isEmpty else { return nil }
+    let withFrac = ISO8601DateFormatter()
+    withFrac.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    if let d = withFrac.date(from: raw) { return d.timeIntervalSince1970 }
+    let plain = ISO8601DateFormatter()
+    plain.formatOptions = [.withInternetDateTime]
+    return plain.date(from: raw)?.timeIntervalSince1970
+}
+
+func recentSessionTimestamps(limit: Int = 200) -> [String: Double] {
+    guard let entries = try? recentSessions(limit: limit) else { return [:] }
+    var out: [String: Double] = [:]
+    for e in entries where out[e.id] == nil {
+        if let ts = parseISOTimestamp(e.updated_at) { out[e.id] = ts }
+    }
+    return out
+}
+
 func executablePath(_ name: String, fallbackDirs: [String]) -> String? {
     let fm = FileManager.default
     let dirs = (ProcessInfo.processInfo.environment["PATH"] ?? "").components(separatedBy: ":")
@@ -1313,11 +1332,20 @@ func execute(_ command: String, _ o: Options, _ report: Report) throws {
             if let dir = o.dir { _ = try requireDirectory(dir) }
             try TrackedReplies().run(o, report: report, streaming: false)
         } else {
+            let now = Date().timeIntervalSince1970
+            let sessionTimes = recentSessionTimestamps(limit: 200)
             report.data["jobs"] = try jobsFile.read().map { job -> Object in
-                let status = ready(job.reply_file) ? "done" : "running"
-                report.line(job.label + "\t" + status + "\t" + URL(fileURLWithPath: job.reply_file).lastPathComponent)
+                let isDone = ready(job.reply_file)
+                let elapsed = max(0, now - job.started_at)
+                let updated = sessionTimes[job.thread_id]
+                let draining = isDone || elapsed < 20 || (updated != nil && updated! >= job.started_at - 2)
+                let stalled = !isDone && elapsed >= 60 && !draining
+                let status = isDone ? "done" : (stalled ? "stalled" : "running")
+                report.line(job.label + "\t" + status + "\t" + String(format: "%.0fs", elapsed) + "\t" + URL(fileURLWithPath: job.reply_file).lastPathComponent)
                 return ["alias":job.alias as Any,"thread_id":job.thread_id,"reply_file":job.reply_file,
-                        "dir":job.dir as Any,"started_at":job.started_at,"status":status]
+                        "dir":job.dir as Any,"started_at":job.started_at,"elapsed_s":round(elapsed * 10) / 10,
+                        "session_updated_at":updated as Any,"queue_draining":draining,
+                        "stalled_in_queue":stalled,"status":status]
             }
         }
     case "wait":

@@ -1,7 +1,21 @@
 #!/bin/sh
 set -eu
 
-[ "$(uname -s)" = Darwin ] || { echo 'macOS is required.' >&2; exit 1; }
+case "$(uname -s)" in
+    Darwin) ;;
+    Linux)
+        command -v python3 >/dev/null || { echo 'Install Python 3.9+ first.' >&2; exit 1; }
+        case "${0##*/}" in
+            sh|bash|zsh|dash|-sh|-bash|-zsh|-dash)
+                tmp=$(mktemp -d)
+                trap 'rm -rf "$tmp"' EXIT
+                curl -fsSL https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/scripts/agent-bridge.py -o "$tmp/agent-bridge.py"
+                python3 "$tmp/agent-bridge.py" install
+                exit ;;
+            *) exec python3 "$(dirname "$0")/scripts/agent-bridge.py" install ;;
+        esac ;;
+    *) echo 'Use macOS, Linux, or the Windows PowerShell instructions in ONBOARD.md.' >&2; exit 1 ;;
+esac
 
 FROM_SOURCE=0
 for arg in "$@"; do

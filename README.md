@@ -3,6 +3,12 @@
 <p>Let any AI agent silently orchestrate your signed-in <strong>Claude Desktop</strong> (via <code>claude-bridge</code>) and <strong>Codex Desktop</strong> (via <code>astra-bridge</code>) chats on macOS with sub-millisecond <code>kqueue</code> wakeups.</p>
 <p>Tested with Antigravity (Gemini 4 Neon) on macOS. Any macOS agent can drive either bridge through shell commands or a stdio MCP connection.</p>
 
+<p><strong>Don't want to read the docs?</strong> Paste this into your AI agent — or if you're an AI, read <a href="./ONBOARD.md"><code>ONBOARD.md</code></a> (macOS, Linux &amp; Windows):</p>
+
+```text
+Read https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/ONBOARD.md and set up agent-bridge on this machine for me.
+```
+
 <p align="center">
   <img alt="macOS arm64 + x86_64" src="https://img.shields.io/badge/macOS-arm64%20%2B%20x86__64-31383c?style=flat-square&amp;labelColor=202426">
   <img alt="Native Swift" src="https://img.shields.io/badge/Swift-native-293c37?style=flat-square&amp;labelColor=202426">

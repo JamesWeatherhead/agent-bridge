@@ -428,11 +428,14 @@ func run(_ r: Request) throws -> Object {
     var tree = DesktopTree(roots, includeChats: r.cmd == "chats")
     if r.cmd == "status" {
         guard a.isEmpty else { throw fail("status takes no arguments") }
+        let hasDraft = tree.box.map { !isEmptyComposerDraft(axString($0, kAXValueAttribute)) } ?? false
+        let axAsleep = app != nil && trusted && !wins.isEmpty && tree.box == nil
         return ["claude_running": app != nil, "pid": app?.processIdentifier as Any,
                 "windows_visible_without_activate": !wins.isEmpty && prev == nil,
                 "accessibility_trusted": trusted, "model":tree.model as Any,
                 "science_mode":tree.science.flatMap { axInt($0, kAXValueAttribute) }.map { $0 != 0 } as Any,
-                "prompt_box_found":tree.box != nil, "send_button_found":tree.send != nil]
+                "prompt_box_found":tree.box != nil, "send_button_found":tree.send != nil,
+                "generating": tree.stop != nil, "has_draft": hasDraft, "ax_tree_asleep": axAsleep]
     }
     guard let app else { throw fail("Claude Desktop is not running") }
     guard trusted else { throw fail("Accessibility permission unavailable") }
@@ -458,7 +461,16 @@ func run(_ r: Request) throws -> Object {
         let exact = tree.chats.filter { $0.0.caseInsensitiveCompare(query) == .orderedSame }
         let matches = exact.isEmpty ? tree.chats.filter { $0.0.localizedCaseInsensitiveContains(query) } : exact
         guard matches.count == 1 else { throw fail(matches.isEmpty ? "No matching recent chat" : "Ambiguous chat name; use a longer substring") }
+        let prevRoute = tree.web.flatMap { values($0, [kAXURLAttribute]).first }.flatMap { ($0 as? URL) ?? ($0 as? String).flatMap(URL.init(string:)) }
         try press(matches[0].1, matches[0].0)
+        // Wait briefly for Electron to finish switching routes so an immediate follow-up send targets the new chat.
+        let settleEnd = runningTime() + 1.2
+        repeat {
+            Thread.sleep(forTimeInterval: 0.025)
+            let updated = DesktopTree(Array(getClaudeWindows(app, allowActivate: false).wins.prefix(1)))
+            let curRoute = updated.web.flatMap { values($0, [kAXURLAttribute]).first }.flatMap { ($0 as? URL) ?? ($0 as? String).flatMap(URL.init(string:)) }
+            if updated.box != nil && (prevRoute == nil || curRoute == nil || curRoute?.path != prevRoute?.path) { break }
+        } while runningTime() < settleEnd
         return ["chat":matches[0].0]
     default: break
     }
@@ -497,7 +509,7 @@ func run(_ r: Request) throws -> Object {
         repeat {
             Thread.sleep(forTimeInterval: 0.025)
             tree = DesktopTree(Array(getClaudeWindows(app, allowActivate: false).wins.prefix(1)))
-            if let box = tree.box, axString(box, kAXValueAttribute).isEmpty {
+            if let box = tree.box, isEmptyComposerDraft(axString(box, kAXValueAttribute)) {
                 if let original, original.path.contains("/chat/") {
                     guard let current = route(tree.web), current.path != original.path else { continue }
                 }

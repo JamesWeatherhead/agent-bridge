@@ -11,7 +11,9 @@
 <p><sub><strong>One-click setup</strong> — click the copy icon on the right, then paste into your AI agent</sub></p>
 
 ```text
-Set up JamesWeatherhead/agent-bridge from GitHub for me
+Set up agent-bridge
+by JamesWeatherhead
+from GitHub for me
 ```
 
 </div>

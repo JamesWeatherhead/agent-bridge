@@ -11,7 +11,7 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-31383c?style=flat-square&amp;labelColor=202426"></a>
 </p>
 
-<p><a href="#install">Install</a> · <a href="#usage">Codex usage</a> · <a href="#claude-desktop">Claude Desktop</a> · <a href="#swarm-war-room">Swarm War Room</a> · <a href="#field-manual">Field Manual</a> · <a href="#mcp">MCP</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#faq">FAQ</a></p>
+<p><a href="#install">Install</a> · <a href="#usage">Codex usage</a> · <a href="#claude-desktop">Claude Desktop</a> · <a href="#swarm-war-room">Swarm War Room</a> · <a href="#mcp">MCP</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#faq">FAQ</a></p>
 </div>
 
 <p align="center">
@@ -38,10 +38,6 @@
 <div align="center">
 <p><em>In this competition, we ended up using <strong>1,680 board messages</strong> between <strong>18 Gemini sub-agents</strong> (17 specialized workers + 1 coordinator) over 201 continuous hours — and this was just the internal Gemini sub-agents, running in parallel with our bridged <strong>Claude Opus 5.5 Life Sciences</strong> and <strong>GPT-6.3 Astra</strong> desktop chats through <code>agent-bridge</code>.</em></p>
 </div>
-
-<a name="field-manual"></a>
-> [!NOTE]
-> **New — [Multi-Agent Field Manual (`docs/MULTI_AGENT_FIELD_MANUAL.md`)](docs/MULTI_AGENT_FIELD_MANUAL.md):** Everything learned from 201 hours and 1,680 swarm messages distilled into a reusable playbook for future Kaggle competitions and scientific projects — covering silent multi-chat subprocessing, Electron AX-tree sleep recovery, the `"Reply"` placeholder fix in `claude_bridge.swift`, the `⟦Σ::PROTO-V4⟧` compressed internal swarm calculus (`4.2×–6.8×` token savings) with a strict `EXT_EN` English firewall for external Codex/Claude chats, anti-search-smuggling (`⊘SMUG`), and matched wrong-input falsification (`PURE = T - W`).
 
 <img src="./assets/hero-bridge.svg" width="100%" alt="Antigravity sends a prompt through codex queue. Codex Desktop returns the reply through a kqueue wakeup.">
 

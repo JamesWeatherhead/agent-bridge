@@ -54,3 +54,10 @@ astra-bridge watch --jsonl --count 20 -t 90
 The stream can start empty. Each flushed line contains `event`, `alias`, `thread_id`, `reply_file`, `reply`, and `remaining` (the number of unclaimed jobs). Omit `--count` and `-t` to keep listening indefinitely. Concurrent watchers and `next` consumers share claims.
 
 Across 20 completions, median rename-to-line delivery was **1.242 ms**. A fresh `next` process with a ready reply took **11.955 ms** from launch to exit. A real one-second poller took **500.292 ms** from rename to observation.
+
+## Multi-Chat Reliability & Subprocessing
+
+- **Detect Desktop queue stalls:** `astra-bridge jobs --json` reports `elapsed_s`, `session_updated_at`, `queue_draining`, and `stalled_in_queue`. If a restarted Codex Desktop stops draining queued threads (`stalled_in_queue: true`), fail over immediately to local compute or another chat instead of waiting blindly.
+- **Keep Claude Desktop focus-free:** Check `claude-bridge status --json` before sending (`generating`, `has_draft`, `ax_tree_asleep`). Never pass `--allow-activate` in unattended runs; if `ax_tree_asleep` is true after display sleep or a restart, stage prompts to disk and continue local/Codex work until the AX tree wakes.
+- **Plain-English boundary:** If an internal agent swarm uses compressed shorthand or symbols on its own board, always compile outbound `astra-bridge` and `claude-bridge` prompts into clean, self-contained technical English with explicit file paths and completion criteria.
+- **Asymmetric local subprocessing:** Pair `--no-wait` + `watch --jsonl` across 3–4 specialized Desktop chats with at most one heavy local GPU/MPS job plus concurrent lightweight CPU/cloud tasks so zero compute sits idle while external models think.

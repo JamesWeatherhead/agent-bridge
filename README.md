@@ -1,23 +1,29 @@
 <div align="center">
 <h1>agent-bridge</h1>
-<p>Let any AI agent silently orchestrate your signed-in <strong>Claude Desktop</strong> (via <code>claude-bridge</code>) and <strong>Codex Desktop</strong> (via <code>astra-bridge</code>) chats on macOS with sub-millisecond <code>kqueue</code> wakeups.</p>
-<p>Tested with Antigravity (Gemini 4 Neon) on macOS. Any macOS agent can drive either bridge through shell commands or a stdio MCP connection.</p>
+<p>Silently drive <strong>Claude Desktop</strong> &amp; <strong>Codex Desktop</strong> from any AI agent — sub-millisecond <code>kqueue</code> wakeups, zero focus steals.</p>
 
-<p><strong>Don't want to read the docs?</strong> Paste this into your AI agent — or if you're an AI, read <a href="./ONBOARD.md"><code>ONBOARD.md</code></a> (macOS, Linux &amp; Windows):</p>
+<a href="./ONBOARD.md"><img src="./assets/agent-onboard-sticker.svg" width="880" alt="Agent 1-click setup for macOS, Linux and Windows. Copy the prompt below or open ONBOARD.md."></a>
 
 ```text
-Read https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/ONBOARD.md and set up agent-bridge on this machine for me.
+Set up agent-bridge using https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/ONBOARD.md
 ```
 
 <p align="center">
-  <img alt="macOS arm64 + x86_64" src="https://img.shields.io/badge/macOS-arm64%20%2B%20x86__64-31383c?style=flat-square&amp;labelColor=202426">
-  <img alt="Native Swift" src="https://img.shields.io/badge/Swift-native-293c37?style=flat-square&amp;labelColor=202426">
-  <a href="https://github.com/JamesWeatherhead/agent-bridge/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-293b50?style=flat-square&amp;labelColor=202426"></a>
-  <a href="https://github.com/JamesWeatherhead/agent-bridge/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JamesWeatherhead/agent-bridge/ci.yml?branch=main&amp;style=flat-square&amp;label=CI"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-31383c?style=flat-square&amp;labelColor=202426"></a>
+  <img alt="macOS arm64 + x86_64" src="https://img.shields.io/badge/macOS-arm64%20%2B%20x86__64-23473e?style=flat&amp;labelColor=0d1117">
+  <img alt="Native Swift" src="https://img.shields.io/badge/Swift-native-293c37?style=flat&amp;labelColor=0d1117">
+  <a href="https://github.com/JamesWeatherhead/agent-bridge/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-22549a?style=flat&amp;labelColor=0d1117"></a>
+  <a href="https://github.com/JamesWeatherhead/agent-bridge/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JamesWeatherhead/agent-bridge/ci.yml?branch=main&amp;style=flat&amp;label=CI&amp;labelColor=0d1117"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-23473e?style=flat&amp;labelColor=0d1117"></a>
 </p>
 
-<p><a href="#install">Install</a> · <a href="#usage">Codex usage</a> · <a href="#claude-desktop">Claude Desktop</a> · <a href="#mcp">MCP</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#faq">FAQ</a></p>
+<p align="center">
+  <a href="./ONBOARD.md"><img alt="ONBOARD.md" src="https://img.shields.io/badge/ONBOARD.md-09654f?style=flat&amp;labelColor=0d1117"></a>
+  <a href="#install"><img alt="Install" src="https://img.shields.io/badge/Install-215bb0?style=flat&amp;labelColor=0d1117"></a>
+  <a href="#usage"><img alt="Codex" src="https://img.shields.io/badge/Codex-155341?style=flat&amp;labelColor=0d1117"></a>
+  <a href="#claude-desktop"><img alt="Claude" src="https://img.shields.io/badge/Claude-914425?style=flat&amp;labelColor=0d1117"></a>
+  <a href="#mcp"><img alt="MCP" src="https://img.shields.io/badge/MCP-344d87?style=flat&amp;labelColor=0d1117"></a>
+  <a href="#benchmarks"><img alt="Benchmarks" src="https://img.shields.io/badge/Benchmarks-463e7c?style=flat&amp;labelColor=0d1117"></a>
+</p>
 </div>
 
 <p align="center">

@@ -8,13 +8,13 @@
   <a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-install-dark.svg"><img src="./assets/btn-install-light.svg" height="36" alt="Install CLI"></picture></a>
 </p>
 
-<div align="center"><sub>Copy and paste into your AI agent</sub><br><kbd>
+<div align="center"><sub><ruby>
 
 ```text
 Set up JamesWeatherhead/agent-bridge
 ```
 
-</kbd></div>
+</ruby></sub></div>
 
 </div>
 

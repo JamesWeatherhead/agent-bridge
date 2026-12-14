@@ -8,14 +8,15 @@
   <a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-install-dark.svg"><img src="./assets/btn-install-light.svg" height="36" alt="Install CLI"></picture></a>
 </p>
 
-<p><sub><strong>One-click setup</strong> — click the copy icon on the right, then paste into your AI agent</sub></p>
+<sub>Tap the copy icon, then paste into your AI agent.</sub><br>
+<kbd>
 
 ```text
-Set up agent-bridge
-by JamesWeatherhead
-from GitHub for me
+Set up JamesWeatherhead/agent-bridge
 ```
 
+</kbd>
+<br><br>
 </div>
 
 <p align="center">

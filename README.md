@@ -2,7 +2,7 @@
 <h1>agent-bridge</h1>
 <p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> &amp; <strong>Codex Desktop</strong> chats — existing subscriptions, no separate API billing, zero screenshots, zero focus steals, <code>0.83 ms</code> <code>kqueue</code> wakeups.</p>
 
-<p><strong>1-click agent setup</strong> — click copy and paste into your AI agent (<a href="./ONBOARD.md"><code>ONBOARD.md</code></a>):</p>
+<p><strong>1-click agent setup</strong> — click Copy, then paste the full prompt into your AI agent (<a href="./ONBOARD.md"><code>ONBOARD.md</code></a>):</p>
 
 ```text
 Set up https://github.com/JamesWeatherhead/agent-bridge/blob/main/ONBOARD.md
@@ -59,7 +59,8 @@ Workers can edit in parallel in separate Git worktrees and publish replies by at
 **macOS prebuilt** · Requires `codex queue` and installs both bridges in `~/.local/bin`.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/install.sh | sh
+curl -fsSL \
+  https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/install.sh | sh
 ```
 
 **Build from source** · Requires Xcode Command Line Tools.

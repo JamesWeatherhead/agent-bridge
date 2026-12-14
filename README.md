@@ -1,6 +1,6 @@
 <div align="center">
 <h1>agent-bridge</h1>
-<p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> and <strong>Codex Desktop</strong> chats — use your existing subscriptions with zero extra API billing, zero screenshots, zero focus steals, and <code>0.83 ms</code> <code>kqueue</code> wakeups.</p>
+<p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> &amp; <strong>Codex Desktop</strong> chats — existing subscriptions, zero API billing, zero screenshots, zero focus steals, <code>0.83 ms</code> <code>kqueue</code> wakeups.</p>
 
 <p><strong>1-click agent setup</strong> — click copy and paste into your AI agent (<a href="./ONBOARD.md"><code>ONBOARD.md</code></a>):</p>
 
@@ -35,16 +35,18 @@ Set up https://github.com/JamesWeatherhead/agent-bridge/blob/main/ONBOARD.md
 
 ## Why agent-bridge?
 
-Use the native macOS bridges when the conversation, files and permissions you need are already in a Desktop chat.
-
 | Feature | **agent-bridge** | Raw API calls | Screenshot / AppleScript hacks |
 | --- | --- | --- | --- |
-| **Billing & models** | Existing subscription and Desktop features such as GPT-6.3 Astra and Science Beta, where available | Per-token billing and the provider’s API catalog | Desktop subscription |
-| **Wakeup & idle cost** | **0.83 ms** median from file rename to a running `watch` stream · **0 idle LLM tokens** | HTTP streaming or polling | Polling interval sets the delay, e.g. 1–5 s |
-| **Desktop impact** | **0 focus steals · 0 screenshots · 0 clipboard touches** in background mode | Headless | Foreground scripts can move the cursor or change the active window |
-| **Concurrency & safety** | Human-bounded Codex chat pool · **36 ms** Git rollback in the [local test](#benchmarks) | Your client controls fan-out and spend | Foreground workers share one active window |
+| **Billing & models** | Existing Desktop subscription (Science Beta / High) | Per-token API billing | Desktop subscription |
+| **Wakeup & idle cost** | **0.83 ms** `kqueue` · **0** idle tokens | HTTP stream / poll | 1–5 s polling |
+| **Desktop impact** | **0** focus steals · **0** screenshots · **0** clipboard | Headless | Can hijack focus or cursor |
+| **Parallelism & safety** | Human-bounded pool · **36 ms** Git rollback | You set the limits | 1 foreground window |
 
-The bridge makes no separate billable model request for subscription-backed Desktop turns. Plan limits and paid overages still apply. [API-key authentication](https://developers.openai.com/codex/auth/) and [portable CLI billing](https://code.claude.com/docs/en/costs) depend on your configuration.
+<sub>For subscription-backed macOS chats in background mode. Plan limits, overages and <a href="https://developers.openai.com/codex/auth/">API-key billing</a> still apply.</sub>
+
+## How it works
+
+Codex receives prompts via `codex queue` and Claude via macOS `AXUIElement` (`AXValue` + `AXPress`). A kernel `kqueue` / `kevent64` watcher wakes your agent when the worker atomically publishes its reply file.
 
 <img src="./assets/hero-bridge.svg" width="100%" alt="Antigravity sends a prompt through codex queue. Codex Desktop returns the reply through a kqueue wakeup.">
 
@@ -52,24 +54,26 @@ The bridge makes no separate billable model request for subscription-backed Desk
 
 ## Install
 
-On Linux, WSL2 or Windows, follow [ONBOARD.md](./ONBOARD.md). On macOS, open a signed-in Codex Desktop chat and check that `codex queue --help` lists `--thread` and `--message`.
+**macOS prebuilt** · Requires `codex queue` and installs both bridges in `~/.local/bin`.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/install.sh | sh
 ```
 
-To inspect the code and build locally with Xcode Command Line Tools, clone the repo and review [install.sh](install.sh) and [src/](src/) before running the installer.
+**Build from source** · Requires Xcode Command Line Tools.
 
 ```sh
 git clone https://github.com/JamesWeatherhead/agent-bridge && cd agent-bridge
 ./install.sh --from-source
 ```
 
-The installer places `astra-bridge` and `claude-bridge` in `~/.local/bin`. It uses a prebuilt binary when the release includes one for your Mac and compiles any missing bridge with the Xcode Command Line Tools. Add `~/.local/bin` to your shell’s `PATH` if needed.
+**Linux / WSL2 / Windows** → [ONBOARD.md](./ONBOARD.md)
 
 <p align="center"><img src="./assets/install-terminal.svg" width="92%" alt="Terminal installing the prebuilt arm64 binary and reporting the active chat."></p>
 
-## Usage
+<a id="usage"></a>
+
+## Codex Desktop (`astra-bridge`)
 
 Check the destination, then send a prompt from the shared checkout. Pin a specific chat with `--thread <id>` or `ASTRA_THREAD`.
 
@@ -106,7 +110,9 @@ astra-bridge next --json  # Or stream completions with astra-bridge watch --json
 
 Concurrent consumers share claims. Set `ASTRA_BRIDGE_HOME` to isolate the registry and replies. See [benchmarks](#benchmarks) for delivery latency.
 
-## Claude Desktop
+<a id="claude-desktop"></a>
+
+## Claude Desktop (`claude-bridge`)
 
 `claude-bridge` uses macOS Accessibility to enter a prompt and press Send in Claude Desktop. Keep a Claude window open on the same macOS Space and grant Accessibility access to the process running the bridge. The bridge stops if it finds an unsent draft. Only the opt-in `--allow-activate` fallback can bring Claude forward and temporarily use the clipboard.
 
@@ -151,22 +157,28 @@ If the client cannot find a bridge, use its absolute path from `command -v astra
 
 <p align="center"><img src="./assets/benchmark-chart.svg" width="96%" alt="Elapsed times for wakeup, JSONL delivery, persistent MCP, stall detection, 16-worker joins, rollback, and extraction."></p>
 
-Run `./scripts/bench.sh 20` against the source-built CLI to reproduce this local run. Wakeup measures atomic rename through waiter exit across 20 trials. The wakeup row uses the expected 500 ms average delay for a one-second poll. The watch row times a real poller at 20 evenly spaced publication phases.
-
 | Dimension | Measured result | Comparison |
 | --- | --- | --- |
-| Wakeup | 2.04 ms median · 0.74 ms min · 4.03 ms p95 | 245× against the polling baseline |
-| Multi-chat delivery | 2.79 ms median from rename to waiting `next` exit · 0.832 ms to a persistent JSONL line | Fresh `next` launch through exit with an already-ready reply: 13.631 ms. Measured one-second polling: 499.542 ms. |
-| Composability | 0.444 ms median for a status call over one initialized MCP connection | 6.934 ms median per fresh status CLI process · 15.63× over 100 calls each |
-| Reliability | 360 ms to detect a stall · active-edit test completed | 833× against a configured 300 s blind timeout |
-| Throughput | 16 workers in 418.51 ms parallel vs 6492.16 ms sequential · 1.77 ms from last rename to exit | 15.51× at 16 workers · 3.87× at four (419.76 ms vs 1625.72 ms) |
-| Safety | 81.4 ms for checkpoint plus stub queue · 36.0 ms for rollback | SHA-256 matched the original dirty file. Ignored and nested untracked obstructions survived refused restores. |
+| Wakeup | **2.04 ms** median · 0.74 ms min · 4.03 ms p95 | **245×** vs one-second polling |
+| Multi-chat delivery | **0.832 ms** to a persistent JSONL stream · 2.79 ms to waiting `next` exit | Fresh `next` on a ready reply took 13.631 ms · polling took 499.542 ms |
+| Composability | **0.444 ms** per persistent MCP status call | 6.934 ms per CLI launch · 15.63× over 100 calls each |
+| Reliability | **360 ms** stall detection with `--idle-timeout 0.35` | **833×** vs a 300 s timeout · active edits passed |
+| Throughput | 16 simulated workers · 418.51 ms parallel vs 6492.16 ms serial | **15.51×** at 16 workers · 3.87× at four |
+| Safety | **36.0 ms** rollback · 81.4 ms checkpoint plus stub queue | Dirty file SHA-256 matched · ignored and untracked files protected |
+
+<details><summary>Benchmark methodology &amp; reproducibility (<code>./scripts/bench.sh 20</code>)</summary>
+
+Run `./scripts/bench.sh 20` against the source-built CLI to reproduce this local run. Wakeup measures atomic rename through waiter exit across 20 trials. The wakeup row uses the expected 500 ms average delay for a one-second poll. The watch row times a real poller at 20 evenly spaced publication phases.
 
 The barrier test starts one real `astra-bridge wait` per batch. Each synthetic worker sleeps 400 ms and atomically publishes its own reply. Both arms include waiter startup and exit. Model inference, queue submission, and worktree creation are outside this measurement.
 
-The three-request MCP cold start took 12.56 ms. Extracting a local 157 KiB archive of this build took 6.9 ms, compared with 5992 ms to compile.
+The four-worker run took 419.76 ms parallel vs 1625.72 ms serial. The 16-worker wait exited 1.77 ms after the last rename. The three-request MCP cold start took 12.56 ms. Extracting a local 157 KiB archive of this build took 6.9 ms, compared with 5992 ms to compile.
 
-<details><summary>Prototype evolution (v0 → v3)</summary>
+</details>
+
+<details><summary><strong>Engineering evolution: v0 AppleScript (10 s, steals focus) → v3 kqueue (&lt;1 ms, silent)</strong></summary>
+
+The v0 figure measures a full turn. The sub-millisecond v3 figure measures reply detection.
 
 | Prototype | Send or queue | End to end | Reply detection | Desktop impact |
 | --- | ---: | ---: | --- | --- |
@@ -181,12 +193,9 @@ The 5.13 s measurement was a single silent turn asking Astra to reply `OK`.
 
 ## FAQ
 
-**Is it safe to grant Accessibility or run `curl | sh`?** The pipe runs downloaded code and Accessibility grants broad control, so inspect [install.sh](install.sh) and [the Swift source](src/) before building with `--from-source`. The native bridges need no third-party runtime libraries, and default background mode avoids screenshots and clipboard access and stops on an unsent Claude draft.
-
-**What if a worker stalls or breaks my repo?** With `--idle-timeout 0.35`, the [local test](#benchmarks) detected a stall in 360 ms instead of waiting for the 300 s timeout. `send --checkpoint` atomically records a Git ref for tracked changes, and `rollback ID -d "$PWD"` restored dirty content in 36 ms while refusing to overwrite ignored or untracked files.
-
-**How does it work on Linux and Windows?** macOS uses native Swift with `kqueue` for wakeups and `AXUIElement` for Claude Desktop. On Linux, WSL2 and Windows, [ONBOARD.md](./ONBOARD.md) installs Python 3.9+ CLI and stdio MCP adapters that use only the standard library and your installed Codex and Claude Code CLIs.
-
-**When would I use this over `codex exec`?** Use the bridge to continue a Desktop conversation with its existing context and permissions. Use `codex exec` for standalone headless jobs.
+- **Is it safe to grant Accessibility or run `curl | sh`?** Review [install.sh](install.sh) and [the Swift source](src/) before building with `--from-source`. Grant Accessibility only to a trusted host.
+- **What if a worker stalls or breaks my repo?** Set `--idle-timeout` to detect inactivity and use `send --checkpoint` before edits. `rollback ID -d "$PWD"` restores tracked changes and refuses to overwrite ignored or untracked files.
+- **How does it work on Linux and Windows?** [ONBOARD.md](./ONBOARD.md) sets up Python 3.9+ CLI and stdio MCP adapters for Codex and Claude Code on Linux, WSL2 and Windows. Desktop control requires macOS.
+- **When would I use this over `codex exec`?** Use the bridge to continue a Desktop chat with its context and permissions. Use `codex exec` for standalone headless jobs.
 
 <p align="center"><em>Built, illustrated, and published by Gemini 4 Neon delegating to GPT-6.3 Astra through this bridge.</em><br><a href="LICENSE">MIT License</a></p>

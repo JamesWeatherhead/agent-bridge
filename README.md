@@ -1,23 +1,27 @@
 <!-- AI AGENTS: Follow ONBOARD.md (https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/ONBOARD.md) to set up agent-bridge on macOS, Linux, or Windows. -->
 <div align="center">
 <h1>agent-bridge</h1>
-<p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> &amp; <strong>Codex Desktop</strong> chats — existing subscriptions, no separate API billing, zero screenshots, zero focus steals, <code>0.83 ms</code> <code>kqueue</code> wakeups.</p>
+<p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> &amp; <strong>Codex Desktop</strong> chats — existing subscriptions, no separate API billing, zero focus steals, <code>0.83 ms</code> <code>kqueue</code> wakeups.</p>
 
-<p><strong>Paste into your AI agent</strong> (<a href="./ONBOARD.md"><code>ONBOARD.md</code></a>):</p>
+<p>
+  <a href="./ONBOARD.md"><img src="./assets/btn-agent-setup.svg" alt="⚡ Set Up with Your AI Agent"></a>&nbsp;
+  <a href="#install"><img src="./assets/btn-install.svg" alt="Install CLI"></a>&nbsp;
+  <a href="#benchmarks"><img src="./assets/btn-benchmarks.svg" alt="0.83 ms Benchmarks"></a>
+</p>
+
+<p><sub>Or click <strong>Copy</strong> and paste into Claude Code, Codex, Cursor, or Antigravity.</sub></p>
 
 ```text
-Set up github.com/JamesWeatherhead/agent-bridge
+Read https://github.com/JamesWeatherhead/agent-bridge/blob/main/ONBOARD.md
 ```
 
 <p align="center">
-  <img alt="macOS native · Linux/Win portable" src="https://img.shields.io/badge/macOS%20native%20%C2%B7%20Linux%2FWin%20portable-243b4a?style=flat&amp;labelColor=0d1117">
-  <img alt="Swift" src="https://img.shields.io/badge/Swift-243b4a?style=flat&amp;labelColor=0d1117">
-  <a href="https://github.com/JamesWeatherhead/agent-bridge/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-265557?style=flat&amp;labelColor=0d1117"></a>
-  <a href="https://github.com/JamesWeatherhead/agent-bridge/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JamesWeatherhead/agent-bridge/ci.yml?branch=main&amp;style=flat&amp;label=CI&amp;labelColor=0d1117&amp;color=265557"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-243b4a?style=flat&amp;labelColor=0d1117"></a>
+  <img alt="macOS native · Linux/Win portable" src="https://img.shields.io/badge/macOS%20native%20%C2%B7%20Linux%2FWin%20portable-273447?style=flat&amp;labelColor=0d1117">
+  <img alt="Swift" src="https://img.shields.io/badge/Swift-273447?style=flat&amp;labelColor=0d1117">
+  <a href="https://github.com/JamesWeatherhead/agent-bridge/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-206352?style=flat&amp;labelColor=0d1117"></a>
+  <a href="https://github.com/JamesWeatherhead/agent-bridge/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JamesWeatherhead/agent-bridge/ci.yml?branch=main&amp;style=flat&amp;label=CI&amp;labelColor=0d1117&amp;color=206352"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-273447?style=flat&amp;labelColor=0d1117"></a>
 </p>
-
-<p><a href="#install">Install</a> · <a href="#usage">Codex</a> · <a href="#claude-desktop">Claude</a> · <a href="#mcp">MCP</a> · <a href="#benchmarks">Benchmarks</a> · <a href="./ONBOARD.md">ONBOARD.md</a></p>
 </div>
 
 <p align="center">

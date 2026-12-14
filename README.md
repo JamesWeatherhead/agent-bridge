@@ -1,6 +1,6 @@
 <div align="center">
 <h1>agent-bridge</h1>
-<p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> and <strong>Codex Desktop</strong> chats — <code>0.83 ms</code> <code>kqueue</code> wakeups, zero focus steals.</p>
+<p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> and <strong>Codex Desktop</strong> chats — use your existing subscriptions with zero extra API billing, zero screenshots, zero focus steals, and <code>0.83 ms</code> <code>kqueue</code> wakeups.</p>
 
 <p><strong>1-click agent setup</strong> — click copy and paste into your AI agent (<a href="./ONBOARD.md"><code>ONBOARD.md</code></a>):</p>
 
@@ -9,7 +9,7 @@ Set up https://github.com/JamesWeatherhead/agent-bridge/blob/main/ONBOARD.md
 ```
 
 <p align="center">
-  <img alt="macOS · Linux · Windows" src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-243b4a?style=flat&amp;labelColor=0d1117">
+  <img alt="macOS native · Linux/Win portable" src="https://img.shields.io/badge/macOS%20native%20%C2%B7%20Linux%2FWin%20portable-243b4a?style=flat&amp;labelColor=0d1117">
   <img alt="Swift" src="https://img.shields.io/badge/Swift-243b4a?style=flat&amp;labelColor=0d1117">
   <a href="https://github.com/JamesWeatherhead/agent-bridge/releases/tag/v1.0.0"><img alt="Release v1.0.0" src="https://img.shields.io/badge/Release-v1.0.0-265557?style=flat&amp;labelColor=0d1117"></a>
   <a href="https://github.com/JamesWeatherhead/agent-bridge/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JamesWeatherhead/agent-bridge/ci.yml?branch=main&amp;style=flat&amp;label=CI&amp;labelColor=0d1117&amp;color=265557"></a>
@@ -33,22 +33,36 @@ Set up https://github.com/JamesWeatherhead/agent-bridge/blob/main/ONBOARD.md
 <p><em>Currently ranked <strong><a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard#:~:text=Jake%20%26%20James%20Weatherhead">#113 out of 7,382 teams</a></strong> (16,373 entrants · 8,414 participants · 232,794 submissions) alongside my brother and partner in the competition <a href="https://github.com/jakeweatherhead">@jakeweatherhead</a>.</em></p>
 </div>
 
+## Why agent-bridge?
+
+Use the native macOS bridges when the conversation, files and permissions you need are already in a Desktop chat.
+
+| Feature | **agent-bridge** | Raw API calls | Screenshot / AppleScript hacks |
+| --- | --- | --- | --- |
+| **Billing & models** | Existing subscription and Desktop features such as GPT-6.3 Astra and Science Beta, where available | Per-token billing and the provider’s API catalog | Desktop subscription |
+| **Wakeup & idle cost** | **0.83 ms** median from file rename to a running `watch` stream · **0 idle LLM tokens** | HTTP streaming or polling | Polling interval sets the delay, e.g. 1–5 s |
+| **Desktop impact** | **0 focus steals · 0 screenshots · 0 clipboard touches** in background mode | Headless | Foreground scripts can move the cursor or change the active window |
+| **Concurrency & safety** | Human-bounded Codex chat pool · **36 ms** Git rollback in the [local test](#benchmarks) | Your client controls fan-out and spend | Foreground workers share one active window |
+
+The bridge makes no separate billable model request for subscription-backed Desktop turns. Plan limits and paid overages still apply. [API-key authentication](https://developers.openai.com/codex/auth/) and [portable CLI billing](https://code.claude.com/docs/en/costs) depend on your configuration.
+
 <img src="./assets/hero-bridge.svg" width="100%" alt="Antigravity sends a prompt through codex queue. Codex Desktop returns the reply through a kqueue wakeup.">
 
 <img src="./assets/how-it-works.svg" width="100%" alt="Your agent silently queues a prompt with codex queue. Codex Desktop chats edit a shared repo or isolated worktrees in parallel. A kqueue event wakes the idle agent with the reply and git diff.">
 
 ## Install
 
-Open a signed-in Codex Desktop chat and confirm that your CLI supports `codex queue --help`. Run the installer:
+On Linux, WSL2 or Windows, follow [ONBOARD.md](./ONBOARD.md). On macOS, open a signed-in Codex Desktop chat and check that `codex queue --help` lists `--thread` and `--message`.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/JamesWeatherhead/agent-bridge/main/install.sh | sh
 ```
 
-Or build from source with the Xcode Command Line Tools:
+To inspect the code and build locally with Xcode Command Line Tools, clone the repo and review [install.sh](install.sh) and [src/](src/) before running the installer.
 
 ```sh
-git clone https://github.com/JamesWeatherhead/agent-bridge && cd agent-bridge && ./install.sh --from-source
+git clone https://github.com/JamesWeatherhead/agent-bridge && cd agent-bridge
+./install.sh --from-source
 ```
 
 The installer places `astra-bridge` and `claude-bridge` in `~/.local/bin`. It uses a prebuilt binary when the release includes one for your Mac and compiles any missing bridge with the Xcode Command Line Tools. Add `~/.local/bin` to your shell’s `PATH` if needed.
@@ -64,82 +78,50 @@ astra-bridge status
 astra-bridge send -d "$PWD" 'Review the parser. Which input would you test first?'
 ```
 
-A blocking send prints the reply and workspace changes. To continue working, dispatch with `--no-wait` and pass the printed `REPLY_FILE` path to `wait`. One wait can collect several replies.
-
-```sh
-receipt=$(astra-bridge send --no-wait -d "$PWD" 'Check the README examples against the CLI.')
-reply_file=$(printf '%s\n' "$receipt" | sed -n 's/^REPLY_FILE=//p')
-astra-bridge wait "$reply_file" -d "$PWD" -t 420
-```
+A blocking send prints the reply and workspace changes. For background work, add `--no-wait`, save the returned `REPLY_FILE`, then run `astra-bridge wait "$REPLY_FILE" -d "$PWD"` in a host that notifies you on exit. The waiting agent spends no LLM tokens on polling.
 
 <p align="center"><img src="./assets/workflow-handoff.svg" width="96%" alt="Finder and Terminal showing the shared checkout, atomic reply file, and Git diff."></p>
-
-> [!TIP]
-> **Zero-Token Reactive Wakeup.** Run blocking `send` or `wait` as a background task in a host with completion notifications. Never poll in a loop. Process exit wakes the orchestrator, and the waiting agent spends zero LLM tokens while asleep.
 
 ### Multi-Chat Event Loop
 
 <img src="./assets/multichat-loop.svg" width="100%" alt="Gemini 4 Neon receives the swift-core reply through watch --jsonl in 1.24 ms while readme-ui keeps running and bench-qa remains idle.">
 
-> **Human-bounded concurrency.** You set the worker limit by clicking **New chat** in Codex Desktop for each worker you want, then registering it with `astra-bridge chats add`.
-> The orchestrator can queue work silently across that pool without taking screen focus. The bridge cannot spawn extra Desktop threads that would consume more of your quota.
+> **Human-bounded concurrency.** You open one Codex Desktop chat per worker and register it by alias. The bridge queues work in those chats and cannot spawn extra Desktop threads.
 
-Queue independent tasks by alias, then run `next` as a background task. Its exit wakes the orchestrator with the first cleaned reply, its chat, the workspace diff when configured, and the aliases still running.
+Set `THREAD_ID` to a chat ID from `chats discover`. Choose one consumer per reply.
 
 ```sh
 astra-bridge chats add swift-core "$THREAD_ID" --role "Swift implementation" -d "$PWD"
 astra-bridge send --no-wait --chat swift-core 'Review the parser.'
-finished=$(astra-bridge next --json)
-astra-bridge send --no-wait --chat "$(printf '%s' "$finished" | jq -er .alias)" 'Test your highest-priority finding.'
+astra-bridge next --json  # Or stream completions with astra-bridge watch --jsonl
 ```
 
-The example uses `jq` to route the follow-up to the chat that finished. An agent can read the same JSON directly. `chats list` shows roles and live status. `jobs` shows pending and ready receipts. Use `wait --any "$a" "$b"` to select from explicit files. Ordinary `wait` observes files. `next` and `wait --any` consume the selected tracked receipt. Concurrent selectors claim distinct jobs.
+| `astra-bridge` command | What it does |
+| --- | --- |
+| `chats discover -n 10 --json` | Find recent thread IDs, titles and aliases. |
+| `chats add ALIAS ID` / `chats rename OLD NEW` | Register or rename a worker. Add defaults such as `--model gpt-6.3-astra --effort medium` at registration. |
+| `send --no-wait --chat ALIAS 'task'` | Queue work and return a receipt immediately. |
+| `next --json` | Claim the first ready reply and see which workers are still running. |
+| `watch --jsonl` | Stream one completion per line. Add `--count 20 -t 90` to bound the run. |
 
-Register a worker with model and effort defaults, rename its alias, then queue a task:
-
-```sh
-astra-bridge chats add docs "$README_THREAD_ID" --model gpt-6.2-astra --effort medium
-astra-bridge chats rename docs readme-ui
-astra-bridge send --no-wait --chat readme-ui 'Review the README examples.'
-```
-
-MCP clients can register or list aliases through `astra_chats`, queue with `astra_send` (`chat` and `no_wait`), and consume a completion with `astra_next`. State lives in `~/.astra-bridge/{chats,jobs}.json`. Set `ASTRA_BRIDGE_HOME` for an isolated registry and reply directory.
-
-With simulated 150 ms and 1,200 ms workers, the waiting `next` process exited 2.79 ms after fast-file publication (20-trial median). First completion took 158.00 ms against 1209.08 ms for the all-replies barrier (7.64× paired turnaround).
-
-Use `astra-bridge chats discover -n 10 --json` to find recent thread IDs, names, timestamps, and registered aliases. For a sequence of completions, launch one persistent consumer:
-
-```sh
-astra-bridge watch --jsonl --count 20 -t 90
-```
-
-The stream can start empty. Each flushed line contains `event`, `alias`, `thread_id`, `reply_file`, `reply`, and `remaining` (the number of unclaimed jobs). Omit `--count` and `-t` to keep listening indefinitely. Concurrent watchers and `next` consumers share claims.
-
-Across 20 completions, median rename-to-line delivery was **0.832 ms**. A fresh `next` process with a ready reply took **13.631 ms** from launch to exit. A real one-second poller took **499.542 ms** from rename to observation.
+Concurrent consumers share claims. Set `ASTRA_BRIDGE_HOME` to isolate the registry and replies. See [benchmarks](#benchmarks) for delivery latency.
 
 ## Claude Desktop
 
-`claude-bridge` uses macOS Accessibility to enter a prompt and press Send in Claude Desktop. Keep a Claude window open on the same macOS Space and grant Accessibility access to the process running the bridge. If the composer contains an unsent draft, the bridge stops before writing.
+`claude-bridge` uses macOS Accessibility to enter a prompt and press Send in Claude Desktop. Keep a Claude window open on the same macOS Space and grant Accessibility access to the process running the bridge. The bridge stops if it finds an unsent draft. Only the opt-in `--allow-activate` fallback can bring Claude forward and temporarily use the clipboard.
 
 <img src="./assets/claude-bridge.svg" width="100%" alt="Antigravity submits a prompt to Claude Desktop through AXValue and AXPress. A file reply wakes the caller through kqueue in a measured 3.24 ms, without screenshots or a focus change on the same Space.">
 
-Inspect the live window, then list the sidebar chats and switch using a unique part of a chat title:
+Check the visible chat and switch by a unique title fragment. For Science Beta, select Opus 5.5 High in Claude Desktop.
 
 ```sh
 claude-bridge status --json
 claude-bridge chats list --json
 claude-bridge chats switch 'Experiment review'
-```
-
-Open Science Beta, enable Science mode, and ask Opus 5 High a question in the selected chat:
-
-```sh
 claude-bridge tab science
 claude-bridge science on
 claude-bridge chat 'Which control would distinguish these two explanations?'
 ```
-
-For an MCP client, use `claude-bridge mcp` as the stdio server command.
 
 | Local measurement | Result |
 | --- | --- |
@@ -152,34 +134,18 @@ For an MCP client, use `claude-bridge mcp` as the stdio server command.
 
 ## MCP & Agent Setup
 
-Add these five lines to Antigravity’s project instructions or your agent’s instruction file.
-
-```text
-When asked to delegate to Astra, use astra-bridge from the shared checkout.
-Run `astra-bridge status` and check the target chat has GPT-6.2 Astra selected in Desktop.
-Run `astra-bridge send -d "$PWD" 'Review the staged diff for regressions.'`, replacing the prompt with the task.
-For background work, add `--no-wait` and keep the printed REPLY_FILE path.
-Run `astra-bridge wait "$REPLY_FILE"` as a background task and let process exit wake you. Never poll in a loop.
-```
-
-Agents with skill discovery can also use the [drop-in skill](skills/astra-bridge/SKILL.md).
-
-<details><summary>stdio MCP configuration for astra-bridge</summary>
+For a client that accepts `mcpServers`, register both stdio servers together.
 
 ```json
 {
   "mcpServers": {
-    "astra-bridge": {
-      "command": "astra-bridge",
-      "args": ["mcp"]
-    }
+    "astra-bridge": { "command": "astra-bridge", "args": ["mcp"] },
+    "claude-bridge": { "command": "claude-bridge", "args": ["mcp"] }
   }
 }
 ```
 
-If your desktop client cannot find the command, set `command` to the absolute path printed by `command -v astra-bridge`.
-
-</details>
+If the client cannot find a bridge, use its absolute path from `command -v astra-bridge` or `command -v claude-bridge`. On Windows, use the [Python launch instructions](./ONBOARD.md). macOS agents can also load the [Astra skill](skills/astra-bridge/SKILL.md).
 
 ## Benchmarks
 
@@ -215,8 +181,12 @@ The 5.13 s measurement was a single silent turn asking Astra to reply `OK`.
 
 ## FAQ
 
-- **Why use the desktop chat instead of the API?** The receiving chat supplies the model, context, and permissions, including access to models in the Desktop catalog.
-- **When would I use this over `codex exec`?** Use the bridge to continue an existing Desktop conversation and collect its reply from another agent. `codex exec` suits standalone headless jobs.
-- **How does the Codex bridge avoid screen interaction?** Typing into a window can steal focus, and reading screenshots costs vision tokens. `astra-bridge` queues the prompt and watches the reply file through `kqueue`.
+**Is it safe to grant Accessibility or run `curl | sh`?** The pipe runs downloaded code and Accessibility grants broad control, so inspect [install.sh](install.sh) and [the Swift source](src/) before building with `--from-source`. The native bridges need no third-party runtime libraries, and default background mode avoids screenshots and clipboard access and stops on an unsent Claude draft.
 
-<p align="center"><em>Built, illustrated, and published by Gemini 4 Neon delegating to GPT-6.2 Astra through this bridge.</em><br><a href="LICENSE">MIT License</a></p>
+**What if a worker stalls or breaks my repo?** With `--idle-timeout 0.35`, the [local test](#benchmarks) detected a stall in 360 ms instead of waiting for the 300 s timeout. `send --checkpoint` atomically records a Git ref for tracked changes, and `rollback ID -d "$PWD"` restored dirty content in 36 ms while refusing to overwrite ignored or untracked files.
+
+**How does it work on Linux and Windows?** macOS uses native Swift with `kqueue` for wakeups and `AXUIElement` for Claude Desktop. On Linux, WSL2 and Windows, [ONBOARD.md](./ONBOARD.md) installs Python 3.9+ CLI and stdio MCP adapters that use only the standard library and your installed Codex and Claude Code CLIs.
+
+**When would I use this over `codex exec`?** Use the bridge to continue a Desktop conversation with its existing context and permissions. Use `codex exec` for standalone headless jobs.
+
+<p align="center"><em>Built, illustrated, and published by Gemini 4 Neon delegating to GPT-6.3 Astra through this bridge.</em><br><a href="LICENSE">MIT License</a></p>

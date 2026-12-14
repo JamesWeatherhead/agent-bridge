@@ -73,6 +73,7 @@ func values(_ el: AXUIElement, _ names: [String]) -> [Any] {
 struct DesktopTree {
     var box: AXUIElement?
     var send: AXUIElement?
+    var stop: AXUIElement?
     var science: AXUIElement?
     var model: String?
     var web: AXUIElement?
@@ -113,6 +114,7 @@ struct DesktopTree {
             if role == "AXPopUpButton" && lower.hasPrefix("model:") { model = String(label.dropFirst(6)).trimmingCharacters(in: .whitespaces) }
             if ["AXButton","AXLink","AXRadioButton","AXTab"].contains(role) {
                 if role == "AXButton" && lower == "send message" { send = el }
+                if role == "AXButton" && (lower == "stop response" || lower == "stop generating" || lower == "stop") { stop = el }
                 for name in tabNames where lower == name || lower == name + " tab" ||
                     (name == "science" && lower.hasPrefix("science beta")) || (name == "new" && lower == "new chat") {
                     if tabs[name] == nil || nav { tabs[name] = el }
@@ -186,32 +188,68 @@ func setScience(_ desired: Bool?, tree: DesktopTree) throws -> Bool {
     throw fail("Science mode change was not confirmed")
 }
 
+func isEmptyComposerDraft(_ raw: String) -> Bool {
+    let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    if trimmed.isEmpty { return true }
+    switch trimmed {
+    case "Reply", "Reply...", "Reply…", "Reply to Claude...", "Reply to Claude…", "How can I help you today?":
+        return true
+    default:
+        return false
+    }
+}
+
+func confirmSent(box: AXUIElement, text: String, app: NSRunningApplication, timeout: Double = 0.45) -> Bool {
+    let until = runningTime() + timeout
+    while runningTime() < until {
+        let current = axString(box, kAXValueAttribute)
+        if isEmptyComposerDraft(current) || current != text { return true }
+        let refreshed = DesktopTree(Array(getClaudeWindows(app, allowActivate: false).wins.prefix(1)))
+        if refreshed.stop != nil { return true }
+        Thread.sleep(forTimeInterval: 0.015)
+    }
+    return false
+}
+
 func inject(_ text: String, tree: DesktopTree, app: NSRunningApplication, allowActivate: Bool) throws -> String {
     guard let box = tree.box else { throw fail("Claude prompt box unavailable") }
-    let existingDraft = axString(box, kAXValueAttribute).trimmingCharacters(in: .whitespacesAndNewlines)
-    guard existingDraft.isEmpty || existingDraft == "Reply" else { throw fail("Composer already contains a draft") }
+    guard isEmptyComposerDraft(axString(box, kAXValueAttribute)) else { throw fail("Composer already contains a draft") }
     let set = AXUIElementSetAttributeValue(box, kAXValueAttribute as CFString, text as CFString)
     if set == .success {
-        let until = runningTime() + 0.060
+        let until = runningTime() + 0.450
         var button = tree.send
         repeat {
             if axString(box, kAXValueAttribute) == text {
-                if button == nil { button = DesktopTree(Array(getClaudeWindows(app, allowActivate: false).wins.prefix(1))).send }
+                if button == nil || axInt(button!, kAXEnabledAttribute) == 0 {
+                    button = DesktopTree(Array(getClaudeWindows(app, allowActivate: false).wins.prefix(1))).send
+                }
                 if let button, axInt(button, kAXEnabledAttribute) != 0 {
-                    try press(button, "Send message")
-                    return "ax-background"
+                    for attempt in 0..<3 {
+                        let activeButton = attempt == 0 ? button : DesktopTree(Array(getClaudeWindows(app, allowActivate: false).wins.prefix(1))).send
+                        if let activeButton, axInt(activeButton, kAXEnabledAttribute) != 0 {
+                            try press(activeButton, "Send message")
+                        }
+                        if confirmSent(box: box, text: text, app: app, timeout: 0.40) {
+                            return "ax-background"
+                        }
+                    }
+                    break
                 }
             }
-            Thread.sleep(forTimeInterval: 0.002)
+            Thread.sleep(forTimeInterval: 0.004)
         } while runningTime() < until
+        if !allowActivate && axString(box, kAXValueAttribute) == text {
+            // Avoid leaving an unsent prompt in the composer that would block future turns.
+            _ = AXUIElementSetAttributeValue(box, kAXValueAttribute as CFString, "" as CFString)
+        }
     }
-    guard allowActivate else { throw fail("Composer did not confirm the requested AXValue; message was not pressed") }
+    guard allowActivate else { throw fail("Composer did not confirm send after AXValue; draft rolled back") }
     let previous = NSWorkspace.shared.frontmostApplication
     defer { if let previous, previous.bundleIdentifier != claudeBundleID { previous.activate(options: []) } }
     app.activate(options: [.activateAllWindows])
     guard AXUIElementSetAttributeValue(box, kAXFocusedAttribute as CFString, kCFBooleanTrue) == .success else { throw fail("Composer focus unavailable") }
     // Target the application directly. Preserve the user's clipboard, even on failure.
-    guard axString(box, kAXValueAttribute).isEmpty else { throw fail("Composer changed during send") }
+    guard isEmptyComposerDraft(axString(box, kAXValueAttribute)) else { throw fail("Composer changed during send") }
     let pasteboard = NSPasteboard.general
     let saved = (pasteboard.pasteboardItems ?? []).map { item -> NSPasteboardItem in
         let copy = NSPasteboardItem()
@@ -241,8 +279,16 @@ func inject(_ text: String, tree: DesktopTree, app: NSRunningApplication, allowA
     let until = runningTime() + 1
     while runningTime() < until {
         if axString(box, kAXValueAttribute) == text {
-            try press(tree.send ?? DesktopTree(getClaudeWindows(app, allowActivate: false).wins).send, "Send message")
-            return "ax-focus-paste"
+            for attempt in 0..<3 {
+                let activeButton = attempt == 0 ? (tree.send ?? DesktopTree(getClaudeWindows(app, allowActivate: false).wins).send) : DesktopTree(getClaudeWindows(app, allowActivate: false).wins).send
+                if let activeButton, axInt(activeButton, kAXEnabledAttribute) != 0 {
+                    try press(activeButton, "Send message")
+                }
+                if confirmSent(box: box, text: text, app: app, timeout: 0.40) {
+                    return "ax-focus-paste"
+                }
+            }
+            throw fail("Focused paste entered composer but Send was not confirmed")
         }
         Thread.sleep(forTimeInterval: 0.01)
     }

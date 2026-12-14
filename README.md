@@ -11,32 +11,21 @@
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-31383c?style=flat-square&amp;labelColor=202426"></a>
 </p>
 
-<p><a href="#install">Install</a> · <a href="#usage">Codex usage</a> · <a href="#claude-desktop">Claude Desktop</a> · <a href="#swarm-war-room">Swarm War Room</a> · <a href="#mcp">MCP</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#faq">FAQ</a></p>
+<p><a href="#install">Install</a> · <a href="#usage">Codex usage</a> · <a href="#claude-desktop">Claude Desktop</a> · <a href="#mcp">MCP</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#faq">FAQ</a></p>
 </div>
 
 <p align="center">
-  <a href="https://github.com/JamesWeatherhead/agent-bridge/releases/download/v1.0.0/agent-bridge-demo.mp4">
-    <img src="./assets/neon-claude-life-sciences.webp" width="100%" alt="Gemini Neon operating macOS and running Claude Opus 5.5 Life Sciences chats for the Enveda CASMI 2026 Kaggle competition">
+  <a href="https://github.com/JamesWeatherhead/agent-bridge/raw/main/assets/agent-bridge-hero.mp4">
+    <img src="./assets/agent-bridge-hero.webp" width="100%" alt="Unified 30-second demo of Antigravity (Gemini 4 Neon · Turbo) running an 18-agent swarm with 1,680 messages, Paperclip and Kaggle tools, and driving Codex Desktop (GPT-6.3 Astra · High) and Claude Desktop (Opus 5.5 · Science Beta) through agent-bridge">
   </a>
 </p>
 
 <div align="center">
-<p><em>This is Gemini Neon operating my MacBook running Claude Opus 5.5 Life Sciences chats for <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview">this Kaggle competition</a> autonomously — predicting 2D chemical structures (SMILES) of known and novel natural-product molecules from tandem LC-MS/MS spectra, aggregating evidence across collision energies and adducts into up to 25 ranked candidates per molecule to help discover new medicines and disease biomarkers.</em></p>
+<p><em>Gemini 4 Neon orchestrating an <strong>18-agent swarm</strong> (<strong>1,680 board messages</strong> over 201 continuous hours) with live Paperclip and Kaggle tool calls — while simultaneously driving <strong>Codex Desktop (GPT-6.3 Astra · High)</strong> and <strong>Claude Desktop (Opus 5.5 · Science Beta)</strong> silently in the background via <code>agent-bridge</code> for <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview">Enveda CASMI 2026</a>.</em></p>
 
 <p><em>It has been running autonomously by itself for a week now, hill-climbing from <strong>0.362</strong> → 0.377 → 0.493 → 0.502 → 0.508 → 0.531 → 0.534 → 0.538 → <strong>0.543</strong> (with 1 more run currently in progress).</em></p>
 
 <p><em>Currently ranked <strong><a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard#:~:text=Jake%20%26%20James%20Weatherhead">#113 out of 7,382 teams</a></strong> (16,373 entrants · 8,414 participants · 232,794 submissions) alongside my brother and partner in the competition <a href="https://github.com/jakeweatherhead">@jakeweatherhead</a>.</em></p>
-</div>
-
-<a name="swarm-war-room"></a>
-<p align="center">
-  <a href="https://github.com/JamesWeatherhead/agent-bridge/raw/main/assets/swarm-board-1680.mp4">
-    <img src="./assets/swarm-board-1680.webp" width="100%" alt="30-second animated replay of the 1,680-message CASMI 2026 Gemini swarm interaction graph and scrolling message board">
-  </a>
-</p>
-
-<div align="center">
-<p><em>In this competition, we ended up using <strong>1,680 board messages</strong> between <strong>18 Gemini sub-agents</strong> (17 specialized workers + 1 coordinator) over 201 continuous hours — and this was just the internal Gemini sub-agents, running in parallel with our bridged <strong>Claude Opus 5.5 Life Sciences</strong> and <strong>GPT-6.3 Astra</strong> desktop chats through <code>agent-bridge</code>.</em></p>
 </div>
 
 <img src="./assets/hero-bridge.svg" width="100%" alt="Antigravity sends a prompt through codex queue. Codex Desktop returns the reply through a kqueue wakeup.">

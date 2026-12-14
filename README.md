@@ -1,6 +1,6 @@
 <div align="center">
 <h1>agent-bridge</h1>
-<p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> &amp; <strong>Codex Desktop</strong> chats — existing subscriptions, zero API billing, zero screenshots, zero focus steals, <code>0.83 ms</code> <code>kqueue</code> wakeups.</p>
+<p>Let an AI agent silently drive your signed-in <strong>Claude Desktop</strong> &amp; <strong>Codex Desktop</strong> chats — existing subscriptions, no separate API billing, zero screenshots, zero focus steals, <code>0.83 ms</code> <code>kqueue</code> wakeups.</p>
 
 <p><strong>1-click agent setup</strong> — click copy and paste into your AI agent (<a href="./ONBOARD.md"><code>ONBOARD.md</code></a>):</p>
 
@@ -49,6 +49,8 @@ Set up https://github.com/JamesWeatherhead/agent-bridge/blob/main/ONBOARD.md
 Codex receives prompts via `codex queue` and Claude via macOS `AXUIElement` (`AXValue` + `AXPress`). A kernel `kqueue` / `kevent64` watcher wakes your agent when the worker atomically publishes its reply file.
 
 <img src="./assets/hero-bridge.svg" width="100%" alt="Antigravity sends a prompt through codex queue. Codex Desktop returns the reply through a kqueue wakeup.">
+
+Workers can edit in parallel in separate Git worktrees and publish replies by atomic rename.
 
 <img src="./assets/how-it-works.svg" width="100%" alt="Your agent silently queues a prompt with codex queue. Codex Desktop chats edit a shared repo or isolated worktrees in parallel. A kqueue event wakes the idle agent with the reply and git diff.">
 
@@ -136,7 +138,7 @@ claude-bridge chat 'Which control would distinguish these two explanations?'
 | File wakeup via `kevent64` | **3.24 ms** median over 20 trials |
 | Native Swift MCP | **54.9 ms** cold boot · **26.2 ms** per persistent call (100 calls) |
 
-<a name="mcp"></a>
+<a id="mcp"></a>
 
 ## MCP & Agent Setup
 
@@ -160,10 +162,10 @@ If the client cannot find a bridge, use its absolute path from `command -v astra
 | Dimension | Measured result | Comparison |
 | --- | --- | --- |
 | Wakeup | **2.04 ms** median · 0.74 ms min · 4.03 ms p95 | **245×** vs one-second polling |
-| Multi-chat delivery | **0.832 ms** to a persistent JSONL stream · 2.79 ms to waiting `next` exit | Fresh `next` on a ready reply took 13.631 ms · polling took 499.542 ms |
+| Multi-chat delivery | **0.832 ms** to a persistent JSONL stream · 2.79 ms to waiting `next` exit | 13.6 ms cold `next` · 499.5 ms 1 s poll |
 | Composability | **0.444 ms** per persistent MCP status call | 6.934 ms per CLI launch · 15.63× over 100 calls each |
 | Reliability | **360 ms** stall detection with `--idle-timeout 0.35` | **833×** vs a 300 s timeout · active edits passed |
-| Throughput | 16 simulated workers · 418.51 ms parallel vs 6492.16 ms serial | **15.51×** at 16 workers · 3.87× at four |
+| Throughput | 16 simulated workers · 418.51 ms parallel vs 6,492.16 ms serial | **15.51×** at 16 workers · 3.87× at four |
 | Safety | **36.0 ms** rollback · 81.4 ms checkpoint plus stub queue | Dirty file SHA-256 matched · ignored and untracked files protected |
 
 <details><summary>Benchmark methodology &amp; reproducibility (<code>./scripts/bench.sh 20</code>)</summary>
@@ -172,13 +174,11 @@ Run `./scripts/bench.sh 20` against the source-built CLI to reproduce this local
 
 The barrier test starts one real `astra-bridge wait` per batch. Each synthetic worker sleeps 400 ms and atomically publishes its own reply. Both arms include waiter startup and exit. Model inference, queue submission, and worktree creation are outside this measurement.
 
-The four-worker run took 419.76 ms parallel vs 1625.72 ms serial. The 16-worker wait exited 1.77 ms after the last rename. The three-request MCP cold start took 12.56 ms. Extracting a local 157 KiB archive of this build took 6.9 ms, compared with 5992 ms to compile.
+The four-worker run took 419.76 ms parallel vs 1,625.72 ms serial. The 16-worker wait exited 1.77 ms after the last rename. The three-request MCP cold start took 12.56 ms. Extracting a local 157 KiB archive of this build took 6.9 ms, compared with 5992 ms to compile.
 
 </details>
 
-<details><summary><strong>Engineering evolution: v0 AppleScript (10 s, steals focus) → v3 kqueue (&lt;1 ms, silent)</strong></summary>
-
-The v0 figure measures a full turn. The sub-millisecond v3 figure measures reply detection.
+<details><summary><strong>Engineering evolution: v0 AppleScript (1 s poll, 10 s turn, steals focus) → v3 kqueue (&lt;1 ms wakeup, 5.1 s turn, silent)</strong></summary>
 
 | Prototype | Send or queue | End to end | Reply detection | Desktop impact |
 | --- | ---: | ---: | --- | --- |
@@ -193,9 +193,10 @@ The 5.13 s measurement was a single silent turn asking Astra to reply `OK`.
 
 ## FAQ
 
-- **Is it safe to grant Accessibility or run `curl | sh`?** Review [install.sh](install.sh) and [the Swift source](src/) before building with `--from-source`. Grant Accessibility only to a trusted host.
+- **Is it safe to grant Accessibility or run `curl | sh`?** Inspect [install.sh](install.sh) and [src/](src/) and build with `--from-source` if you prefer. Both native Swift binaries have zero third-party runtime dependencies and never take screenshots or touch the clipboard in default mode. `claude-bridge` aborts if Claude’s composer has an unsent draft.
 - **What if a worker stalls or breaks my repo?** Set `--idle-timeout` to detect inactivity and use `send --checkpoint` before edits. `rollback ID -d "$PWD"` restores tracked changes and refuses to overwrite ignored or untracked files.
 - **How does it work on Linux and Windows?** [ONBOARD.md](./ONBOARD.md) sets up Python 3.9+ CLI and stdio MCP adapters for Codex and Claude Code on Linux, WSL2 and Windows. Desktop control requires macOS.
 - **When would I use this over `codex exec`?** Use the bridge to continue a Desktop chat with its context and permissions. Use `codex exec` for standalone headless jobs.
+- **Which orchestrating agents work with this?** Any agent that can run shell commands or connect to a stdio MCP server (Antigravity, Claude Code, Codex, Cursor, OpenCode, or custom scripts).
 
 <p align="center"><em>Built, illustrated, and published by Gemini 4 Neon delegating to GPT-6.3 Astra through this bridge.</em><br><a href="LICENSE">MIT License</a></p>

@@ -61,3 +61,10 @@ Across 20 completions, median rename-to-line delivery was **1.242 ms**. A fresh 
 - **Keep Claude Desktop focus-free:** Check `claude-bridge status --json` before sending (`generating`, `has_draft`, `ax_tree_asleep`). Never pass `--allow-activate` in unattended runs; if `ax_tree_asleep` is true after display sleep or a restart, stage prompts to disk and continue local/Codex work until the AX tree wakes.
 - **Plain-English boundary:** If an internal agent swarm uses compressed shorthand or symbols on its own board, always compile outbound `astra-bridge` and `claude-bridge` prompts into clean, self-contained technical English with explicit file paths and completion criteria.
 - **Asymmetric local subprocessing:** Pair `--no-wait` + `watch --jsonl` across 3–4 specialized Desktop chats with at most one heavy local GPU/MPS job plus concurrent lightweight CPU/cloud tasks so zero compute sits idle while external models think.
+
+## Research & Experimentation Discipline
+
+When orchestrating ML, Kaggle, or scientific discovery through `agent-bridge`, follow [`PLAYBOOK.md`](../../PLAYBOOK.md):
+
+- **Role routing:** Register distinct `architect` (bottleneck diagnosis & formulation) and `auditor` (leakage, invariance & anti-hack falsification) chats via `astra-bridge chats add ... --role`, while routing fast kernel/pipeline optimization (`5–10×` speedups) to the local fast-coding agent.
+- **Code-only prompt contract:** Require every dispatched worker to (1) cite exact `file:line` from live code (never prose handoff docs), (2) target one information-loss bottleneck per sprint, (3) reject hardcoded shields/rank locks/swap margins/popularity overrides even if they bump CV or Public LB, and (4) log verified results to an immutable `eval_ledger.tsv`.

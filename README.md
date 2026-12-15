@@ -118,7 +118,7 @@ astra-bridge next --json  # Or stream completions with astra-bridge watch --json
 | `next --json` | Claim the first ready reply and see which workers are still running. |
 | `watch --jsonl` | Stream one completion per line. Add `--count 20 -t 90` to bound the run. |
 
-Concurrent consumers share claims. Set `ASTRA_BRIDGE_HOME` to isolate the registry and replies. See [benchmarks](#benchmarks) for delivery latency.
+Concurrent consumers share claims. Set `ASTRA_BRIDGE_HOME` to isolate the registry and replies. See [benchmarks](#benchmarks) for delivery latency, and [`PLAYBOOK.md`](./PLAYBOOK.md) for the `kernel` / `architect` / `auditor` scientific ML workflow.
 
 <a id="claude-desktop"></a>
 
@@ -161,7 +161,7 @@ For a client that accepts `mcpServers`, register both stdio servers together.
 }
 ```
 
-If the client cannot find a bridge, use its absolute path from `command -v astra-bridge` or `command -v claude-bridge`. On Windows, use the [Python launch instructions](./ONBOARD.md). macOS agents can also load the [Astra skill](skills/astra-bridge/SKILL.md).
+If the client cannot find a bridge, use its absolute path from `command -v astra-bridge` or `command -v claude-bridge`. On Windows, use the [Python launch instructions](./ONBOARD.md). macOS agents can also load the [Astra skill](skills/astra-bridge/SKILL.md) and the [Research Playbook](./PLAYBOOK.md).
 
 ## Benchmarks
 

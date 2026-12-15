@@ -25,11 +25,11 @@ Set up JamesWeatherhead/agent-bridge
 </p>
 
 <div align="center">
-<p><em>Gemini 4 Neon silently operating <strong>Codex Desktop (GPT-6.3 Astra · High)</strong> and <strong>Claude Desktop (Opus 5.5 · Science Beta)</strong> via <code>agent-bridge</code> — coordinating multiple parallel chats across both desktop UIs while simultaneously running its own <strong>18-agent swarm</strong> (<strong>1,680 board messages</strong> over 201 continuous hours) with Paperclip, Kaggle, and local tools for <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview">Enveda CASMI 2026</a>.</em></p>
+<p><em>Gemini 4 Neon silently operating <strong>Codex Desktop (GPT-6.3 Astra · High)</strong> and <strong>Claude Desktop (Opus 5.5 · Science Beta)</strong> via <code>agent-bridge</code> — coordinating multiple parallel chats across both desktop UIs while simultaneously running its own <strong>multi-agent swarm</strong> (<strong>1,680+ board messages</strong> over 201 continuous hours) with Paperclip, Kaggle, and local tools for <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview">Enveda CASMI 2026</a>.</em></p>
 
-<p><em>It has been running autonomously by itself for a week now, hill-climbing from <strong>0.362</strong> → 0.377 → 0.493 → 0.502 → 0.508 → 0.531 → 0.534 → 0.538 → <strong>0.543</strong> (with 1 more run currently in progress).</em></p>
+<p><em>Running autonomously over 201 hours, it climbed from <strong>0.362</strong> → 0.377 → 0.493 → 0.502 → 0.508 → 0.531 → 0.534 → 0.538 → <strong>0.543</strong> public MRR@25 and surged <strong>+27 places</strong> on the private leaderboard to <strong>0.403 private MRR@25</strong>.</em></p>
 
-<p><em>Currently ranked <strong><a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard#:~:text=Jake%20%26%20James%20Weatherhead">#113 out of 7,382 teams</a></strong> (16,373 entrants · 8,414 participants · 232,794 submissions) alongside my brother and partner in the competition <a href="https://github.com/jakeweatherhead">@jakeweatherhead</a>.</em></p>
+<p><em>Finished <strong><a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard#:~:text=Jake%20%26%20James%20Weatherhead">#86 out of 7,424 teams (Silver Medal · Top 1.16%)</a></strong> alongside my brother and partner in the competition <a href="https://github.com/jakeweatherhead">@jakeweatherhead</a> — <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/public-113-private-86-silver-27-pure-spec">read the full Kaggle Solution Writeup</a>.</em></p>
 </div>
 
 <p align="center">

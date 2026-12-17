@@ -66,7 +66,7 @@ claude-bridge chat 'Which control would distinguish these two hypotheses?'
 - **Auditor (`astra-bridge` / `claude-bridge`):** Day-1 split/leakage checks, invariance tests, anti-hack rejection.
 - **Plain-English boundary:** Always compile outbound prompts into clean, self-contained technical English with explicit file paths and completion criteria.
 
-## 5. Standard 4-Line Outbound Prompt Contract
+## 5. Standard 5-Line Outbound Prompt Contract & Auto-Ratchet Loop
 
 Prepend this contract to every `astra-bridge send` or `claude-bridge chat` research dispatch:
 
@@ -75,4 +75,11 @@ Prepend this contract to every `astra-bridge send` or `claude-bridge chat` resea
 2. Target one bottleneck only: <name the single component and information loss>.
 3. Zero heuristic hacks: no hardcoded shields, rank locks, swap margins, or split-specific overrides.
 4. Verify with live execution output and report one eval_ledger.tsv row (git_sha, eval_hash, metric, verdict).
+5. Output rule: max 5 lines of explanation + raw stdout / git diff --stat only. No prose essays or planning walls.
 ```
+
+**Automated 1-Component Ratchet (Overnight / Autonomous Mode):**
+Lock each worker onto **one mutable file** and **one frozen eval command**:
+1. Propose 1 principled change (no hardcoded hacks) and run the frozen eval.
+2. Send `git diff` to the `auditor` chat (`astra-bridge send --chat auditor`) for a 1-line `PASS` / `REJECT` anti-hack check.
+3. If both eval and auditor pass → `git commit` + append 1 row to `eval_ledger.tsv`; otherwise `git reset --hard` and iterate on the next deeper hypothesis.

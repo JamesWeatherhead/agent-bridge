@@ -58,7 +58,7 @@ astra-bridge chats add auditor   "$THREAD_B" --role "Leakage, invariance & anti-
 
 ---
 
-## 5. Standard 4-Line Outbound Prompt Contract
+## 5. Standard 5-Line Outbound Prompt Contract & Auto-Ratchet Loop
 
 Prepend this contract to every `astra-bridge send` or `claude-bridge chat` research dispatch:
 
@@ -67,4 +67,7 @@ Prepend this contract to every `astra-bridge send` or `claude-bridge chat` resea
 2. Target one bottleneck only: <name the single component and information loss>.
 3. Zero heuristic hacks: no hardcoded shields, rank locks, swap margins, or split-specific overrides.
 4. Verify with live execution output and report one eval_ledger.tsv row (git_sha, eval_hash, metric, verdict).
+5. Output rule: max 5 lines of explanation + raw stdout / git diff --stat only. No prose essays or planning walls.
 ```
+
+**Automated 1-Component Ratchet:** Lock each autonomous worker to **one mutable file** and **one frozen eval command**. After each run, send `git diff` to `auditor` for a 1-line `PASS` / `REJECT` anti-hack check; `git commit` + append 1 `eval_ledger.tsv` row only if both eval and auditor pass, otherwise `git reset --hard`.
